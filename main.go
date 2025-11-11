@@ -108,20 +108,20 @@ func fetchMetrics() {
 	accounts := fetchAccounts()
 
 	for _, a := range accounts {
-		wg.Add(1)
-		go fetchWorkerAnalytics(a, &wg)
+		// wg.Add(1)
+		// go fetchWorkerAnalytics(a, &wg)
 
-		wg.Add(1)
-		go fetchLogpushAnalyticsForAccount(a, &wg)
+		// wg.Add(1)
+		// go fetchLogpushAnalyticsForAccount(a, &wg)
 
 		wg.Add(1)
 		go fetchR2StorageForAccount(a, &wg)
 
-		wg.Add(1)
-		go fetchLoadblancerPoolsHealth(a, &wg)
+		// wg.Add(1)
+		// go fetchLoadblancerPoolsHealth(a, &wg)
 
-		wg.Add(1)
-		go fetchZeroTrustAnalyticsForAccount(a, &wg)
+		// wg.Add(1)
+		// go fetchZeroTrustAnalyticsForAccount(a, &wg)
 	}
 
 	zones := fetchZones(accounts)
@@ -138,14 +138,14 @@ func fetchMetrics() {
 		wg.Add(1)
 		go fetchZoneAnalytics(filteredZones, &wg)
 
-		wg.Add(1)
-		go fetchZoneColocationAnalytics(filteredZones, &wg)
+		// wg.Add(1)
+		// go fetchZoneColocationAnalytics(filteredZones, &wg)
 
-		wg.Add(1)
-		go fetchLoadBalancerAnalytics(filteredZones, &wg)
+		// wg.Add(1)
+		// go fetchLoadBalancerAnalytics(filteredZones, &wg)
 
-		wg.Add(1)
-		go fetchLogpushAnalyticsForZone(filteredZones, &wg)
+		// wg.Add(1)
+		// go fetchLogpushAnalyticsForZone(filteredZones, &wg)
 	} else if zoneCount > cfgraphqlreqlimit {
 		for s := 0; s < zoneCount; s += cfgraphqlreqlimit {
 			e := s + cfgraphqlreqlimit
@@ -155,14 +155,14 @@ func fetchMetrics() {
 			wg.Add(1)
 			go fetchZoneAnalytics(filteredZones[s:e], &wg)
 
-			wg.Add(1)
-			go fetchZoneColocationAnalytics(filteredZones[s:e], &wg)
+			// wg.Add(1)
+			// go fetchZoneColocationAnalytics(filteredZones[s:e], &wg)
 
-			wg.Add(1)
-			go fetchLoadBalancerAnalytics(filteredZones[s:e], &wg)
+			// wg.Add(1)
+			// go fetchLoadBalancerAnalytics(filteredZones[s:e], &wg)
 
-			wg.Add(1)
-			go fetchLogpushAnalyticsForZone(filteredZones[s:e], &wg)
+			// wg.Add(1)
+			// go fetchLogpushAnalyticsForZone(filteredZones[s:e], &wg)
 		}
 	}
 
